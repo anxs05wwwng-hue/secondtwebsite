@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameHub | แหล่งรวมมินิเกมบนเว็บสุดมันส์</title>
+    
+    <!-- Google Fonts: Prompt สำหรับภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config & Custom CSS -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', "Liberation Mono", "Courier New", 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        primary: '#8b5cf6', /* Purple */
+                        secondary: '#10b981', /* Emerald/Green for gaming vibe */
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'bounce-slow': 'bounce 3s infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Theme Styles */
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .dark body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .dark .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #a78bfa, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Light Mode Utility Overrides (Auto-mapping) */
+        html:not(.dark) .bg-slate-900 { background-color: #ffffff !important; }
+        html:not(.dark) .bg-slate-900\/50 { background-color: rgba(255, 255, 255, 0.5) !important; }
+        html:not(.dark) .bg-slate-900\/80 { background-color: rgba(255, 255, 255, 0.8) !important; }
+        html:not(.dark) .bg-slate-800 { background-color: #f1f5f9 !important; }
+        html:not(.dark) .bg-slate-800\/50 { background-color: rgba(241, 245, 249, 0.5) !important; }
+        html:not(.dark) .bg-slate-800\/80 { background-color: rgba(241, 245, 249, 0.8) !important; }
+        html:not(.dark) .bg-\[\#0d1117\] { background-color: #f8fafc !important; }
+        html:not(.dark) .bg-slate-950 { background-color: #f8fafc !important; }
+        
+        html:not(.dark) .border-slate-800 { border-color: #e2e8f0 !important; }
+        html:not(.dark) .border-slate-800\/50 { border-color: rgba(226, 232, 240, 0.5) !important; }
+        html:not(.dark) .border-slate-700 { border-color: #cbd5e1 !important; }
+        html:not(.dark) .border-slate-700\/50 { border-color: rgba(203, 213, 225, 0.5) !important; }
+        
+        /* Text color overrides */
+        html:not(.dark) .text-white { color: #0f172a !important; }
+        html:not(.dark) .text-slate-400 { color: #64748b !important; }
+        html:not(.dark) .text-slate-300 { color: #475569 !important; }
+        html:not(.dark) .text-slate-500 { color: #94a3b8 !important; }
+        
+        /* Exclusions for gradients and specific buttons */
+        html:not(.dark) button.text-white, 
+        html:not(.dark) .text-white.shadow-lg,
+        html:not(.dark) .text-white.bg-gradient-to-tr,
+        html:not(.dark) .text-white.bg-primary {
+            color: #ffffff !important;
+        }
+
+        /* Eye Care Mode Utility Overrides */
+        html.eye-care body { background-color: #FDF6E3; color: #433422; }
+        html.eye-care .glass-nav { background: rgba(253, 246, 227, 0.8); border-bottom: 1px solid rgba(213, 200, 168, 0.5); }
+        html.eye-care .glass-card { background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(213, 200, 168, 0.8); }
+        
+        html.eye-care .bg-slate-900 { background-color: #F5E8D3 !important; }
+        html.eye-care .bg-slate-900\/50 { background-color: rgba(245, 232, 211, 0.5) !important; }
+        html.eye-care .bg-slate-900\/80 { background-color: rgba(245, 232, 211, 0.8) !important; }
+        html.eye-care .bg-slate-800 { background-color: #EBE0C8 !important; }
+        html.eye-care .bg-slate-800\/50 { background-color: rgba(235, 224, 200, 0.5) !important; }
+        html.eye-care .bg-slate-800\/80 { background-color: rgba(235, 224, 200, 0.8) !important; }
+        html.eye-care .bg-\[\#0d1117\] { background-color: #FDF6E3 !important; }
+        html.eye-care .bg-slate-950 { background-color: #FDF6E3 !important; }
+        
+        html.eye-care .border-slate-800 { border-color: #D5C8A8 !important; }
+        html.eye-care .border-slate-800\/50 { border-color: rgba(213, 200, 168, 0.5) !important; }
+        html.eye-care .border-slate-700 { border-color: #C2B490 !important; }
+        html.eye-care .border-slate-700\/50 { border-color: rgba(194, 180, 144, 0.5) !important; }
+        
+        html.eye-care .text-white { color: #2C2216 !important; }
+        html.eye-care .text-slate-400 { color: #735F44 !important; }
+        html.eye-care .text-slate-300 { color: #5A4A35 !important; }
+        html.eye-care .text-slate-500 { color: #8B7355 !important; }
+        
+        html.eye-care button.text-white, 
+        html.eye-care .text-white.shadow-lg,
+        html.eye-care .text-white.bg-gradient-to-tr,
+        html.eye-care .text-white.bg-primary { color: #ffffff !important; }
+
+        /* Theme Switcher Styles */
+        .theme-btn.active {
+            background-color: white;
+            color: #8b5cf6;
+            box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        }
+        .dark .theme-btn.active {
+            background-color: #334155;
+            color: #8b5cf6;
+        }
+        html.eye-care .theme-container {
+            background-color: #EBE0C8 !important;
+            border-color: #D5C8A8 !important;
+        }
+        html.eye-care .theme-btn { color: #8B7355; }
+        html.eye-care .theme-btn:hover { color: #d97706; }
+        html.eye-care .theme-btn.active {
+            background-color: #FDF6E3 !important;
+            color: #d97706 !important; 
+        }
+
+        /* Tic-Tac-Toe Specific Styles */
+        .game-cell {
+            transition: all 0.2s ease;
+        }
+        .game-cell:hover:not(.occupied) {
+            background-color: rgba(139, 92, 246, 0.1);
+            cursor: pointer;
+        }
+        .x-mark { color: #8b5cf6; text-shadow: 0 0 10px rgba(139, 92, 246, 0.5); }
+        .o-mark { color: #10b981; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+        
+        /* Hide scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-primary selection:text-white relative">
+
+    <!-- Background Decoration -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-primary/20 blur-[120px] mix-blend-screen"></div>
+        <div class="absolute top-[20%] -right-[10%] w-[30%] h-[50%] rounded-full bg-secondary/20 blur-[100px] mix-blend-screen"></div>
+        <div class="absolute -bottom-[10%] left-[20%] w-[50%] h-[40%] rounded-full bg-purple-900/20 blur-[120px] mix-blend-screen"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 cursor-pointer" onclick="scrollToSection('home')">
+                    <span class="text-2xl font-bold tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad text-primary animate-pulse-slow"></i>
+                        <span class="text-gradient font-black">GameHub</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <button onclick="scrollToSection('home')" class="hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">หน้าแรก</button>
+                        <button onclick="scrollToSection('games')" class="hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">เกมยอดฮิต</button>
+                        <button onclick="scrollToSection('categories')" class="hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">หมวดหมู่</button>
+                        <button onclick="scrollToSection('mini-game')" class="hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">โซนมินิเกม</button>
+                    </div>
+                </div>
+
+                <!-- Right Actions: Badge & Theme Toggle -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <!-- Theme Control (Desktop) -->
+                    <div class="theme-container flex items-center bg-slate-200 dark:bg-slate-800 rounded-full p-1 border border-slate-300 dark:border-slate-700 transition-colors">
+                        <button onclick="setTheme('light')" class="theme-btn theme-btn-light w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-primary transition-all focus:outline-none" title="โหมดสว่าง">
+                            <i class="fa-solid fa-sun text-sm"></i>
+                        </button>
+                        <button onclick="setTheme('dark')" class="theme-btn theme-btn-dark w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-primary transition-all focus:outline-none" title="โหมดมืด">
+                            <i class="fa-solid fa-moon text-sm"></i>
+                        </button>
+                        <button onclick="setTheme('eye-care')" class="theme-btn theme-btn-eye-care w-8 h-8 rounded-full flex items-center justify-center text-slate-500 hover:text-primary transition-all focus:outline-none" title="โหมดถนอมสายตา">
+                            <i class="fa-solid fa-eye text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="text-xs bg-slate-800/80 pr-3 pl-1.5 py-1.5 rounded-full border border-slate-700 flex items-center gap-2">
+                        <img src="https://drive.google.com/thumbnail?id=1MQI8NJiAiGulir1vo0IOOMY9vB5F8gxo&sz=w200" alt="Anas Wangoh" class="w-6 h-6 rounded-full object-cover border border-slate-600">
+                        <span class="text-slate-300">Dev. by <span class="text-white font-semibold">Anas Wangoh</span></span>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center space-x-3">
+                    <!-- Theme Control (Mobile) -->
+                    <div class="theme-container flex items-center bg-slate-200 dark:bg-slate-800 rounded-full p-1 border border-slate-300 dark:border-slate-700 transition-colors scale-90 origin-right">
+                        <button onclick="setTheme('light')" class="theme-btn theme-btn-light w-7 h-7 rounded-full flex items-center justify-center text-slate-500 focus:outline-none">
+                            <i class="fa-solid fa-sun text-xs"></i>
+                        </button>
+                        <button onclick="setTheme('dark')" class="theme-btn theme-btn-dark w-7 h-7 rounded-full flex items-center justify-center text-slate-500 focus:outline-none">
+                            <i class="fa-solid fa-moon text-xs"></i>
+                        </button>
+                        <button onclick="setTheme('eye-care')" class="theme-btn theme-btn-eye-care w-7 h-7 rounded-full flex items-center justify-center text-slate-500 focus:outline-none">
+                            <i class="fa-solid fa-eye text-xs"></i>
+                        </button>
+                    </div>
+
+                    <button id="mobile-menu-btn" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-slate-800 focus:outline-none transition-colors">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-slate-900 border-b border-slate-800 absolute w-full shadow-xl" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <button onclick="scrollToSection('home'); toggleMobileMenu();" class="block w-full text-left hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">หน้าแรก</button>
+                <button onclick="scrollToSection('games'); toggleMobileMenu();" class="block w-full text-left hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">เกมยอดฮิต</button>
+                <button onclick="scrollToSection('categories'); toggleMobileMenu();" class="block w-full text-left hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">หมวดหมู่</button>
+                <button onclick="scrollToSection('mini-game'); toggleMobileMenu();" class="block w-full text-left hover:bg-slate-800 px-3 py-2 rounded-md text-base font-medium">โซนมินิเกม</button>
+                <div class="mt-4 px-3 py-2 border-t border-slate-800 flex items-center gap-3">
+                    <img src="https://drive.google.com/thumbnail?id=1MQI8NJiAiGulir1vo0IOOMY9vB5F8gxo&sz=w200" alt="Anas Wangoh" class="w-10 h-10 rounded-full object-cover border-2 border-primary">
+                    <div>
+                        <div class="text-xs text-slate-400">ผู้พัฒนาเว็บไซต์:</div>
+                        <div class="text-sm font-semibold text-white mt-0.5">Anas Wangoh</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+        <div class="flex-1 text-center lg:text-left space-y-8 z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
+                <i class="fa-solid fa-bolt text-yellow-400"></i>
+                The Ultimate Web Gaming Experience
+            </div>
+            <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                ปลดล็อกโลกแห่ง <br />
+                <span class="text-gradient">จินตนาการ</span> และ <span class="text-gradient">ความสนุก</span>
+            </h1>
+            <p class="text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                รวบรวมมินิเกมบนเว็บสุดมันส์ที่คุณสามารถเล่นได้ทันที! ไม่ต้องดาวน์โหลด ไม่ต้องติดตั้ง เพียงแค่คลิกก็พร้อมลุยไปกับความสนุกไร้ขีดจำกัด
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                <button onclick="scrollToSection('mini-game')" class="px-8 py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 shadow-lg shadow-primary/30">
+                    <i class="fa-solid fa-play"></i> เล่นเกมทันที
+                </button>
+                <button onclick="scrollToSection('games')" class="px-8 py-4 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 text-white font-medium transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-layer-group"></i> ดูรายชื่อเกมทั้งหมด
+                </button>
+            </div>
+        </div>
+
+        <div class="flex-1 w-full max-w-lg lg:max-w-full relative z-10 hidden md:block">
+            <!-- Decorative Game Display -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-700 shadow-2xl overflow-hidden transform hover:-translate-y-2 transition-transform duration-500 relative group">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent z-10"></div>
+                
+                <!-- Mock Game Visual -->
+                <div class="h-80 bg-slate-800 flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9InBhdHRlcm4iIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMGg0MHY0MEgweiIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjEiIGZpbGw9IiNmZmYiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=')]"></div>
+                    <i class="fa-solid fa-ghost text-8xl text-secondary animate-bounce-slow relative z-0"></i>
+                </div>
+
+                <div class="absolute bottom-0 w-full p-6 z-20">
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="px-2 py-1 bg-primary/20 text-primary text-xs font-bold rounded mb-2 inline-block">เกมมาใหม่</span>
+                            <h3 class="text-2xl font-bold text-white">Phantom Escape</h3>
+                            <p class="text-slate-300 text-sm mt-1">ผจญภัยหนีวิญญาณร้ายในเขาวงกต</p>
+                        </div>
+                        <button class="w-12 h-12 rounded-full bg-white text-slate-900 flex items-center justify-center hover:bg-primary hover:text-white transition-colors">
+                            <i class="fa-solid fa-play ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Games Section -->
+    <section id="games" class="py-20 bg-slate-900/50 border-y border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">เกม <span class="text-gradient">ยอดฮิต</span></h2>
+                    <p class="text-slate-400 text-lg">เลือกเกมที่คุณสนใจแล้วเริ่มสนุกได้เลย!</p>
+                </div>
+                <button class="hidden md:flex text-primary hover:text-white transition-colors items-center gap-1 font-medium">
+                    ดูทั้งหมด <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Game Card 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer">
+                    <div class="h-48 bg-gradient-to-br from-blue-900 to-slate-800 relative flex items-center justify-center">
+                        <i class="fa-solid fa-car-side text-6xl text-blue-400 group-hover:scale-110 transition-transform duration-300"></i>
+                        <div class="absolute top-3 right-3 bg-black/50 backdrop-blur text-white text-xs px-2 py-1 rounded font-bold">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.8
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-blue-400 font-bold mb-1 uppercase tracking-wider">Racing</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Neon Drift</h3>
+                        <p class="text-slate-400 text-sm line-clamp-2">ขับรถทะยานไปในเมืองแห่งแสงนีออน หลบสิ่งกีดขวางและทำคะแนนสูงสุด</p>
+                    </div>
+                </div>
+                
+                <!-- Game Card 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer relative">
+                    <div class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-xl z-10 transform rotate-12">HOT</div>
+                    <div class="h-48 bg-gradient-to-br from-purple-900 to-slate-800 relative flex items-center justify-center">
+                        <i class="fa-solid fa-rocket text-6xl text-purple-400 group-hover:scale-110 transition-transform duration-300 group-hover:-translate-y-2"></i>
+                        <div class="absolute top-3 right-3 bg-black/50 backdrop-blur text-white text-xs px-2 py-1 rounded font-bold">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.9
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-purple-400 font-bold mb-1 uppercase tracking-wider">Action / Arcade</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Galaxy Defender</h3>
+                        <p class="text-slate-400 text-sm line-clamp-2">ปกป้องกาแล็กซีจากกองทัพเอเลี่ยน อัปเกรดยานรบของคุณให้แข็งแกร่ง</p>
+                    </div>
+                </div>
+
+                <!-- Game Card 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden group cursor-pointer">
+                    <div class="h-48 bg-gradient-to-br from-emerald-900 to-slate-800 relative flex items-center justify-center">
+                        <i class="fa-solid fa-hat-wizard text-6xl text-emerald-400 group-hover:scale-110 transition-transform duration-300"></i>
+                        <div class="absolute top-3 right-3 bg-black/50 backdrop-blur text-white text-xs px-2 py-1 rounded font-bold">
+                            <i class="fa-solid fa-star text-yellow-400 mr-1"></i> 4.5
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-xs text-emerald-400 font-bold mb-1 uppercase tracking-wider">RPG / Puzzle</div>
+                        <h3 class="text-xl font-bold mb-2 text-white">Magic Quest</h3>
+                        <p class="text-slate-400 text-sm line-clamp-2">ไขปริศนาเวทมนตร์เพื่อเปิดประตูสู่ดันเจี้ยนลับและตามหาสมบัติ</p>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="md:hidden mt-8 w-full py-3 rounded-lg border border-slate-700 text-slate-300 font-medium">
+                ดูเกมทั้งหมด
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="flex-1 space-y-6">
+                    <h2 class="text-3xl md:text-4xl font-bold">ค้นหาเกมตาม <br><span class="text-gradient">หมวดหมู่ที่คุณชื่นชอบ</span></h2>
+                    <p class="text-slate-400 text-lg leading-relaxed">
+                        ไม่ว่าคุณจะชอบการต่อสู้สุดมันส์, การใช้สมองไขปริศนา, หรือเกมเล่นง่ายๆ ฆ่าเวลา เรามีครบทุกหมวดหมู่ให้คุณเลือกสรร
+                    </p>
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-fire text-red-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg">Action & Adventure</h4>
+                                <p class="text-slate-400 text-sm mt-1">แอคชั่นสุดมันส์ ผจญภัยไปในโลกกว้าง อะดรีนาลีนสูบฉีด</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-puzzle-piece text-blue-500"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg">Strategy & Puzzle</h4>
+                                <p class="text-slate-400 text-sm mt-1">ใช้สมอง ประลองปัญญา วางแผนเพื่อชัยชนะ</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                                <i class="fa-solid fa-gamepad text-emerald-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-semibold text-lg">Casual & Arcade</h4>
+                                <p class="text-slate-400 text-sm mt-1">เล่นง่าย จบไว คลายเครียดได้ทุกที่ทุกเวลา</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-1 w-full relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 blur-3xl rounded-full pointer-events-none"></div>
+                    <div class="glass-card rounded-2xl p-6 relative">
+                        <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                            <span class="text-white font-semibold">สัดส่วนเกมในระบบ</span>
+                            <i class="fa-solid fa-chart-pie text-slate-400"></i>
+                        </div>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-300">Casual & Arcade</span>
+                                    <span class="text-primary font-mono">45%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-primary to-purple-400 h-2.5 rounded-full" style="width: 45%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-300">Action & Adventure</span>
+                                    <span class="text-secondary font-mono">35%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-2.5">
+                                    <div class="bg-gradient-to-r from-secondary to-blue-400 h-2.5 rounded-full" style="width: 35%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="text-slate-500">Strategy & Puzzle</span>
+                                    <span class="text-slate-500 font-mono">20%</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-2.5">
+                                    <div class="bg-slate-600 h-2.5 rounded-full" style="width: 20%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Mini-Game Section (Tic-Tac-Toe) -->
+    <section id="mini-game" class="py-24 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10">
+                <span class="px-3 py-1 bg-secondary/20 text-secondary text-sm font-bold rounded-full mb-3 inline-block">โซนทดลองเล่น</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">ลองเล่นมินิเกม <span class="text-gradient">Tic-Tac-Toe</span></h2>
+                <p class="text-slate-400">ประลองสมองกับเกมสุดคลาสสิก (ผู้เล่น 2 คน: X และ O)</p>
+            </div>
+
+            <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 shadow-2xl max-w-lg mx-auto">
+                <!-- Game Header / Status -->
+                <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-800">
+                    <div class="text-lg font-bold text-white flex items-center gap-2">
+                        สถานะ: <span id="game-status" class="text-primary px-3 py-1 bg-slate-800 rounded-lg">ตาของ X</span>
+                    </div>
+                    <button onclick="resetGame()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium rounded-lg transition-colors border border-slate-700">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> เริ่มใหม่
+                    </button>
+                </div>
+
+                <!-- Game Board Grid -->
+                <div class="grid grid-cols-3 gap-3 mb-6" id="tic-tac-toe-board">
+                    <!-- JS will generate cells here, but adding statically for robust layout -->
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(0)" id="cell-0"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(1)" id="cell-1"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(2)" id="cell-2"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(3)" id="cell-3"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(4)" id="cell-4"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(5)" id="cell-5"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(6)" id="cell-6"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(7)" id="cell-7"></div>
+                    <div class="game-cell h-24 sm:h-32 bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-center text-5xl font-black shadow-inner" onclick="handleCellClick(8)" id="cell-8"></div>
+                </div>
+
+                <!-- Score Board -->
+                <div class="flex justify-around bg-slate-800 rounded-xl p-4 border border-slate-700">
+                    <div class="text-center">
+                        <div class="text-slate-400 text-xs font-bold mb-1 uppercase">ผู้เล่น X</div>
+                        <div class="text-2xl font-black text-primary" id="score-x">0</div>
+                    </div>
+                    <div class="w-px bg-slate-700"></div>
+                    <div class="text-center">
+                        <div class="text-slate-400 text-xs font-bold mb-1 uppercase">เสมอ</div>
+                        <div class="text-2xl font-black text-slate-300" id="score-tie">0</div>
+                    </div>
+                    <div class="w-px bg-slate-700"></div>
+                    <div class="text-center">
+                        <div class="text-slate-400 text-xs font-bold mb-1 uppercase">ผู้เล่น O</div>
+                        <div class="text-2xl font-black text-secondary" id="score-o">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platforms Section -->
+    <section id="platforms" class="py-20 bg-slate-900/50 border-t border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">รองรับการเล่น <span class="text-gradient">ทุกแพลตฟอร์ม</span></h2>
+                <p class="text-slate-400">เทคโนโลยีเว็บเบราว์เซอร์ที่ทำให้คุณเล่นเกมได้ไหลลื่นไม่มีสะดุด</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                    <i class="fa-brands fa-html5 text-6xl mb-4 text-orange-500"></i>
+                    <h4 class="font-semibold text-lg text-white">HTML5 Games</h4>
+                    <p class="text-xs text-slate-400 mt-2">เล่นได้ทันทีผ่านเบราว์เซอร์ไม่ต้องพึ่งพาปลั๊กอิน</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                    <i class="fa-solid fa-mobile-screen-button text-6xl mb-4 text-blue-400"></i>
+                    <h4 class="font-semibold text-lg text-white">Mobile Ready</h4>
+                    <p class="text-xs text-slate-400 mt-2">รองรับการสัมผัสและการปรับขนาดจออัตโนมัติ</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                    <i class="fa-brands fa-unity text-6xl mb-4 text-slate-300"></i>
+                    <h4 class="font-semibold text-lg text-white">WebGL Engine</h4>
+                    <p class="text-xs text-slate-400 mt-2">กราฟิก 3D สวยงามระดับเกมคอนโซล</p>
+                </div>
+                <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center">
+                    <i class="fa-solid fa-gamepad text-6xl mb-4 text-primary"></i>
+                    <h4 class="font-semibold text-lg text-white">Controller Support</h4>
+                    <p class="text-xs text-slate-400 mt-2">รองรับการเชื่อมต่อจอยเกมเพื่ออรรถรสสูงสุด</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Credit Banner -->
+    <section class="py-12 bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 border-y border-slate-700/50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-2xl font-semibold mb-4 text-white">ร่วมสร้างสังคมเกมมิ่งบนเว็บที่ใหญ่ที่สุด</h3>
+            <p class="text-slate-400 mb-8">เพราะการเล่นเกมคือการพักผ่อนที่ดีที่สุด มาสนุกด้วยกันที่ GameHub</p>
+            <div class="inline-flex flex-col sm:flex-row items-center gap-4 bg-slate-900/80 p-4 rounded-2xl border border-slate-700 backdrop-blur-sm">
+                <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-primary shadow-lg flex-shrink-0 bg-slate-800">
+                    <img src="https://drive.google.com/thumbnail?id=1MQI8NJiAiGulir1vo0IOOMY9vB5F8gxo&sz=w400" alt="Anas Wangoh" class="w-full h-full object-cover">
+                </div>
+                <div class="text-left">
+                    <div class="text-sm text-slate-400">เว็บไซต์นี้ออกแบบและพัฒนาโดย</div>
+                    <div class="text-xl font-bold text-white tracking-wide text-gradient">Anas Wangoh</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-gamepad text-primary"></i>
+                <span class="font-semibold text-slate-300">GameHub Web</span>
+            </div>
+            
+            <div class="text-slate-500 text-sm text-center">
+                &copy; 2026 GameHub Website. All rights reserved. <br class="md:hidden"/> 
+                <span class="hidden md:inline"> | </span> 
+                Developed with <i class="fa-solid fa-heart text-red-500 mx-1"></i> by <strong>Anas Wangoh</strong>
+            </div>
+
+            <div class="flex gap-4">
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-github text-xl"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook text-xl"></i></a>
+                <a href="#" class="text-slate-400 hover:text-white transition-colors"><i class="fa-brands fa-discord text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Smooth Scrolling logic
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if(element) {
+                const navHeight = document.getElementById('navbar').offsetHeight;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+  
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            if(mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.replace('fa-xmark', 'fa-bars');
+            } else {
+                menuIcon.classList.replace('fa-bars', 'fa-xmark');
+            }
+        }
+
+        mobileBtn.addEventListener('click', toggleMobileMenu);
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg');
+            } else {
+                nav.classList.remove('shadow-lg');
+            }
+        });
+
+        // Theme Management Logic
+        function setTheme(theme) {
+            const html = document.documentElement;
+            html.classList.remove('dark', 'eye-care');
+            
+            if (theme === 'dark') {
+                html.classList.add('dark');
+            } else if (theme === 'eye-care') {
+                html.classList.add('eye-care');
+            }
+            
+            localStorage.setItem('theme', theme);
+            updateThemeUI(theme);
+        }
+
+        function updateThemeUI(activeTheme) {
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelectorAll(`.theme-btn-${activeTheme}`).forEach(btn => {
+                btn.classList.add('active');
+            });
+        }
+
+        function initTheme() {
+            let savedTheme = localStorage.getItem('theme');
+            if (!savedTheme) {
+                savedTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            setTheme(savedTheme);
+        }
+        initTheme();
+
+        // --- Tic-Tac-Toe Game Logic ---
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+        let scores = { X: 0, O: 0, Tie: 0 };
+
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+            [0, 3, 6], [1, 4, 7], [2, 5, 8], // Cols
+            [0, 4, 8], [2, 4, 6]             // Diagonals
+        ];
+
+        const statusDisplay = document.getElementById('game-status');
+
+        function handleCellClick(cellIndex) {
+            if (board[cellIndex] !== '' || !gameActive) return;
+
+            // Update internal state
+            board[cellIndex] = currentPlayer;
+            
+            // Update UI
+            const cell = document.getElementById(`cell-${cellIndex}`);
+            cell.innerText = currentPlayer;
+            cell.classList.add('occupied');
+            
+            if(currentPlayer === 'X') {
+                cell.classList.add('x-mark');
+            } else {
+                cell.classList.add('o-mark');
+            }
+
+            checkResult();
+        }
+
+        function checkResult() {
+            let roundWon = false;
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    roundWon = true;
+                    // Highlight winning cells
+                    document.getElementById(`cell-${a}`).classList.add('bg-primary/20');
+                    document.getElementById(`cell-${b}`).classList.add('bg-primary/20');
+                    document.getElementById(`cell-${c}`).classList.add('bg-primary/20');
+                    break;
+                }
+            }
+
+            if (roundWon) {
+                statusDisplay.innerHTML = `ผู้เล่น <strong class="${currentPlayer === 'X' ? 'text-primary' : 'text-secondary'}">${currentPlayer}</strong> ชนะ! 🎉`;
+                gameActive = false;
+                scores[currentPlayer]++;
+                document.getElementById(`score-${currentPlayer.toLowerCase()}`).innerText = scores[currentPlayer];
+                return;
+            }
+
+            if (!board.includes('')) {
+                statusDisplay.innerHTML = 'เสมอ! 🤝';
+                gameActive = false;
+                scores.Tie++;
+                document.getElementById('score-tie').innerText = scores.Tie;
+                return;
+            }
+
+            // Switch player
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            statusDisplay.innerHTML = `ตาของ <strong class="${currentPlayer === 'X' ? 'text-primary' : 'text-secondary'}">${currentPlayer}</strong>`;
+        }
+
+        function resetGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            statusDisplay.innerHTML = `ตาของ <strong class="text-primary">X</strong>`;
+            
+            document.querySelectorAll('.game-cell').forEach(cell => {
+                cell.innerText = '';
+                cell.classList.remove('occupied', 'x-mark', 'o-mark', 'bg-primary/20');
+            });
+        }
+    </script>
+</body>
+</html>
